@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8cc653">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="A storybook puzzle about fitting in together. For older players: it takes a dark turn.">
+<title>Chomp Chums</title>
+<link rel="icon" href="icons/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/book.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/extras.css">
+<link rel="stylesheet" href="css/small.css">
+</head>
+<body data-screen="boot">
+<canvas id="c" role="application" aria-label="Puzzle board. Drag the chums into the mouth, or use the arrow keys and Enter."></canvas>
+<canvas id="book" aria-hidden="true"></canvas>
+<div id="dim" aria-hidden="true"></div>
+<div id="lens" aria-hidden="true"></div>
+<div id="tags" aria-hidden="true"></div>
+<div id="says" aria-live="polite"></div>
+
+<main class="screen on-title" id="titlescreen">
+  <div id="logo">
+    <h1><span>Chomp</span> <span>Chums</span></h1>
+    <p>A little puzzle about fitting in together</p>
+    <p id="rank" hidden></p>
+  </div>
+  <div id="menu">
+    <p id="homehint" role="status"></p>
+    <button type="button" class="big" id="begin">Play</button>
+    <button type="button" id="toMap" data-ico="map">Islands</button>
+    <button type="button" id="toBag" data-ico="bag">Satchel</button>
+    <button type="button" id="toSet" data-ico="gear">Settings</button>
+    <button type="button" class="older" id="older">16+ · A fairy tale with a dark turn</button>
+  </div>
+</main>
+
+<section class="screen on-map">
+  <header>
+    <button type="button" class="round" id="mapBack" data-ico="back" aria-label="Back"></button>
+    <h2 id="maptitle">The three islands</h2>
+    <span class="chip" id="maptears"></span>
+    <button type="button" class="round" id="mapBag" data-ico="bag" aria-label="Satchel"></button>
+    <button type="button" class="round" id="mapSet" data-ico="gear" aria-label="Settings"></button>
+  </header>
+  <p id="about" hidden></p>
+  <div id="cards"></div>
+  <div id="nodes" hidden></div>
+</section>
+
+<section class="screen on-play">
+  <header>
+    <button type="button" class="round" id="quit" data-ico="map" aria-label="Back to the map"></button>
+    <div id="title"></div>
+    <span class="chip" id="tears"></span>
+    <button type="button" class="round" id="playSet" data-ico="gear" aria-label="Settings"></button>
+  </header>
+  <div class="under"><div class="goals"><p id="wish"></p><p id="spare" hidden></p></div><div id="tip" role="status"></div></div>
+  <nav>
+    <button type="button" id="undo" data-ico="undo"><span>Undo</span></button>
+    <button type="button" id="reset" data-ico="again"><span>Restart</span></button>
+    <button type="button" id="chop" class="red" data-ico="cleaver" aria-pressed="false"><span id="chopn">Chop</span></button>
+    <button type="button" id="hint" data-ico="bulb"><span>Hint</span></button>
+  </nav>
+</section>
+
+<section class="screen on-meal">
+  <p id="caption" role="status"></p>
+  <button type="button" id="skip" hidden>Skip</button>
+</section>
+
+<section class="screen on-story">
+  <header><h2 id="scenetitle">Story</h2><button type="button" id="sceneSkip">Skip</button></header>
+  <button type="button" id="scenebox"><b id="speaker"></b><span id="words"></span><i>Tap to turn the page</i></button>
+</section>
+
+<canvas id="turn" aria-hidden="true" hidden></canvas>
+<div id="toast" role="status"></div>
+<dialog id="modal" aria-labelledby="modalname"></dialog>
+<span id="modalname" hidden>Chomp Chums</span>
+<noscript><p class="fail">Chomp Chums needs JavaScript.</p></noscript>
+
+<script src="lib/three.min.js"></script>
+<script src="js/boot.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/twists.js"></script>
+<script src="js/story.js"></script>
+<script src="js/lore.js"></script>
+<script src="js/save.js"></script>
+<script src="js/gfx/kit.js"></script>
+<script src="js/audio.js"></script>
+<script async src="assets/effects.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/gfx/faces.js"></script>
+<script src="js/gfx/chum.js"></script>
+<script src="js/gfx/worlds.js"></script>
+<script src="js/gfx/monster.js"></script>
+<script src="js/gfx/gore.js"></script>
+<script src="js/cast.js"></script>
+<script src="js/rewards.js"></script>
+<script src="js/badges.js"></script>
+<script src="js/screens/play.js"></script>
+<script src="js/screens/meal.js"></script>
+<script src="assets/book/manifest.js"></script>
+<script src="js/book/shots.js"></script>
+<script src="js/book/turn.js"></script>
+<script src="js/book/book.js"></script>
+<script src="js/screens/home.js"></script>
+<script src="js/screens/menus.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

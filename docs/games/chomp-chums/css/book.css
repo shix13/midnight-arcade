@@ -1,0 +1,54 @@
+/* The storybook and everything printed on its paper. */
+@font-face{font-family:Almendra;font-weight:400;font-display:swap;src:url(../lib/almendra-400.woff2) format('woff2')}
+@font-face{font-family:Almendra;font-weight:700;font-display:swap;src:url(../lib/almendra-700.woff2) format('woff2')}
+@font-face{font-family:'Grenze Gotisch';font-weight:400;font-display:swap;src:url(../lib/grenze-gotisch-400.woff2) format('woff2')}
+
+#book,#turn{position:fixed;inset:0;width:100%;height:100%;display:none}
+[data-screen=story] #book{display:block;touch-action:manipulation;cursor:pointer}
+#turn{display:block;z-index:5;pointer-events:none}
+[data-screen=story] #lens{z-index:1}
+[data-screen=story] .screen.on-story{z-index:2}
+
+.on-story::before{display:none}
+.on-story header h2{color:#5a2438;text-shadow:none;font-family:'Grenze Gotisch',serif;font-size:clamp(25px,4vw,38px)}
+#sceneSkip{background:#f3e0b8;color:#5a2438;font-family:Almendra,serif;font-size:18px}
+#scenebox{
+  position:absolute;left:50%;translate:-50% 0;min-height:0;margin:0;padding:2px 12px 18px;border-radius:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;
+  background:none;box-shadow:none;color:#3c1a26;font-family:Almendra,serif;font-size:clamp(19px,min(2.9vw,4.1vh),33px);line-height:1.22
+}
+#scenebox:active:not(:disabled){transform:none;box-shadow:none}
+#speaker{font:400 1.12em/1 'Grenze Gotisch',serif;color:#a01838}
+#scenebox #words{display:block;max-width:36em;text-wrap:balance}
+#scenebox.narrator #words{color:#3c1a26}
+#scenebox #words span{opacity:0;transition:opacity .32s}
+#scenebox #words span.on{opacity:1}
+#scenebox.narrator.first #words{text-align:left;text-wrap:pretty}
+#scenebox #words em{float:left;font:400 2.5em/.86 'Grenze Gotisch',serif;color:#a01838;margin:.02em .1em 0 0}
+#scenebox.maw #words{font-weight:700;color:#7d0620;letter-spacing:.02em}
+#scenebox.cover{opacity:0}
+.on-story:has(#scenebox.cover) header h2{visibility:hidden}
+#scenebox i{color:#8a6040;font-family:Almendra,serif;bottom:0;right:6px}
+@media(max-height:520px){
+  .on-story header{justify-content:flex-end;padding-top:10px}
+  .on-story header h2{display:none}
+  #scenebox{padding-bottom:2px}
+  #scenebox i{display:none}
+}
+
+/* illustrated cards */
+dialog.tale{background:radial-gradient(#fbefd4,#ecd6ac);width:min(500px,calc(100% - 24px))}
+dialog.tale h2{font-family:'Grenze Gotisch',serif;font-size:42px;color:#4a1430}
+dialog.tale .story{font:400 19px/1.25 Almendra,serif}
+dialog.tale .couple{margin-bottom:8px}
+.plate,.memory{display:block;width:100%;height:auto;aspect-ratio:880/470;object-fit:cover;border-radius:14px;margin-bottom:10px;box-shadow:0 0 0 2px #8a5a3a55}
+.plate{max-height:30vh;animation:breathe 9s ease-in-out infinite alternate}
+@keyframes breathe{to{filter:saturate(1.15) brightness(1.05)}}
+.memory{max-height:22vh;filter:sepia(.55) saturate(.8)}
+.note .memory{max-height:160px}
+dialog.arrive[open]{animation:arrive .5s .42s ease-out backwards}
+@keyframes arrive{from{opacity:0;transform:translateY(26px) rotate(-1deg)}}
+.scenes button{overflow:hidden;padding:0 0 8px}
+.scenes img{width:100%;height:76px;object-fit:cover;margin-bottom:5px}
+@media(max-height:640px){.plate{max-height:24vh}dialog.tale h2{font-size:32px}}
+@media(prefers-reduced-motion:reduce){#scenebox #words span{transition:none}}

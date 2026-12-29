@@ -1,0 +1,123 @@
+/* Phones, upright and on their side. */
+header{padding-left:calc(12px + var(--left));padding-right:calc(12px + var(--right))}
+nav{padding-left:calc(10px + var(--left));padding-right:calc(10px + var(--right))}
+.on-play{padding-left:var(--left);padding-right:var(--right)}
+html,body{-webkit-touch-callout:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#tip button{min-height:44px}
+.seg button{min-height:44px}
+dialog{max-height:calc(100% - 16px - var(--top) - var(--bottom));max-height:min(calc(100% - 16px - var(--top) - var(--bottom)),calc(100dvh - 16px));overscroll-behavior:contain}
+dialog.tale .row{position:sticky;bottom:-20px;z-index:2;margin-bottom:-20px;padding:8px 0 20px;background:linear-gradient(#ecd6ac00,#ecd6ac 14px)}
+@media(pointer:coarse){.keys{display:none}}
+
+/* upright */
+@media(max-width:700px) and (orientation:portrait){
+  .on-play header{padding-top:calc(6px + var(--top));gap:7px}
+  .on-play header .round{width:44px;min-height:44px}
+  #title b{font-size:17px;white-space:nowrap}
+  #title span{font-size:12px}
+  .on-play .chip{min-height:30px;padding:4px 9px;font-size:14px}
+  .under{top:calc(54px + var(--top));left:6px;right:6px;gap:4px;align-items:center}
+  .goals{flex-wrap:nowrap}
+  #wish,#spare{font-size:12px;padding:4px 9px}
+  #spare span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #tip{font-size:13px;line-height:1.25;padding:6px 11px;text-align:center}
+  .on-play nav{padding-top:5px;padding-bottom:calc(7px + var(--bottom))}
+  .on-play nav button{min-height:50px}
+  .on-play #chop{min-height:54px}
+  .tag{font-size:10px;padding:2px 5px}
+  /* speech is a subtitle, so it never lies on a piece */
+  .say{left:50%;top:calc(88px + var(--top));transform:translateX(-50%)!important;max-width:calc(100vw - 20px);padding:6px 12px;font-size:14px}
+  .say::after{display:none}
+  .say[data-name]::before{content:attr(data-name) "  ";color:#a01838;white-space:pre}
+  body:has(#tip:not(:empty)) .say{top:auto;bottom:calc(70px + var(--bottom))}
+  .tabs button{font-size:12px;letter-spacing:-.01em}
+  dialog.wide{width:calc(100% - 12px);padding:14px 10px 16px}
+  dialog.wide .xbar button.x{margin:-6px -2px 0 0}
+  .setting .seg{margin-left:auto}
+}
+@media(max-width:380px){
+  .shelf,.faces{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .badges{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .thing{min-height:84px;font-size:11px}
+  .shop{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .on-map header{gap:6px;padding-left:8px;padding-right:8px}
+  .on-map header h2{font-size:21px}
+  dialog{padding:16px}
+  dialog.tale .row,dialog.results .row{bottom:-16px;margin-bottom:-16px;padding-bottom:16px}
+}
+@media(max-height:720px) and (orientation:portrait){
+  dialog.tale .plate{max-height:17vh}
+  dialog.tale h2{font-size:30px}
+  dialog.tale .story{font-size:17px}
+  dialog.tale .memory{max-height:15vh}
+  dialog.reading .memory.full{max-height:24vh}
+  .stars .ico{width:44px;height:44px}
+  .foe img{width:64px;height:64px}
+}
+
+@media(max-width:359px){
+  .on-play nav #chop{flex-direction:column;gap:0;padding:0 6px;font-size:13px;line-height:1.1;min-width:86px}
+  .on-play #chop .ico{width:26px;height:22px}
+  .on-map header .chip{padding:4px 7px;font-size:13px;min-height:30px}
+  .on-map header .chip .ico{width:13px;height:13px}
+  .on-map header .round{width:44px}
+  .on-map header h2{font-size:18px}
+  .tabs{gap:4px}
+  .tabs button{font-size:10.5px;padding:0;border-radius:10px}
+}
+
+/* on its side: the buttons go down the right, where the thumb is */
+@media(max-height:519.98px) and (orientation:landscape){
+  .on-play header{padding-top:4px;padding-right:calc(86px + var(--right))}
+  .on-play header .round{width:44px;min-height:44px}
+  #title b{font-size:16px}
+  #title>*{display:none} /* the card before the level has the name; this row is for the wish */
+  dialog.sweet>.portrait{display:none}
+  dialog.sweet .choices{grid-template-columns:1fr 1fr}
+  dialog.tale .eyebrow{padding-right:38px}
+  .on-play .chip{min-height:30px;padding:4px 9px;font-size:14px}
+  .on-play nav{inset:0 0 0 auto;width:calc(82px + var(--right));flex-direction:column;justify-content:center;align-items:stretch;gap:7px;padding:6px calc(7px + var(--right)) 6px 4px}
+  .on-play nav button,.on-play nav #chop{flex-direction:column;gap:1px;width:71px;min-height:52px;max-height:74px;padding:2px;font-size:12px;line-height:1.1}
+  .on-play nav #chop{min-height:62px;font-size:13px}
+  #chop .ico{width:28px;height:28px}
+  .under{inset:6px auto auto calc(64px + var(--left));width:min(340px,44vw);align-items:flex-start;gap:4px}
+  .goals{justify-content:flex-start;gap:4px;flex-wrap:nowrap;min-height:26px}
+  #wish,#spare{font-size:11px;padding:3px 8px}
+  #tip{max-width:100%;font-size:12px;line-height:1.2;padding:5px 9px;text-align:left}
+  .tag{font-size:10px;padding:2px 5px}
+  body:has(#tip:not(:empty)) .say{top:82px}
+  .say{left:calc(8px + var(--left));top:52px;transform:none!important;max-width:31vw;padding:5px 10px;font-size:12px;text-align:left}
+  .say::after{display:none}
+  .say[data-name]::before{content:attr(data-name);display:block;color:#a01838}
+  #toast{bottom:8px;font-size:13px}
+
+  .on-map header{padding-top:6px}
+  #about{display:none}
+  .card{padding:5px 9px;max-width:31vw}
+  .card b{font-size:19px}
+  .card span{font-size:11px}
+  .card small{font-size:11px;flex-wrap:wrap;justify-content:center;white-space:nowrap}
+
+  dialog{width:min(600px,calc(100% - 24px - var(--left) - var(--right)));padding:12px 16px}
+  dialog.wide{width:min(760px,calc(100% - 24px - var(--left) - var(--right)))}
+  dialog .xbar button.x{margin:-4px -8px 0 0}
+  dialog h2{font-size:27px;margin-bottom:6px}
+  dialog.tale h2{font-size:28px}
+  dialog.tale .plate{float:left;width:37%;max-height:32vh;margin:0 12px 6px 0}
+  dialog.tale .story{font-size:16px}
+  dialog.tale .couple{margin-bottom:4px}
+  .foe{clear:both}
+  .foe img{width:56px;height:56px}
+  .wishline,.rule{margin-bottom:6px;padding:4px 9px;font-size:12px;clear:both}
+  dialog.tale .row,dialog.results .row{bottom:-12px;margin:0 0 -12px;padding:6px 0 12px;clear:both}
+  .row .grow{min-height:46px}
+  dialog.results .stars{margin-bottom:6px}
+  dialog.results .stars .ico{width:34px;height:34px}
+  dialog.results>.memory{display:none}
+  dialog.settings{width:min(640px,calc(100% - 24px))}
+  dialog.settings .setting{display:inline-flex;width:49%;vertical-align:top;margin-bottom:5px;flex-direction:column;align-items:flex-start}
+  dialog.settings .setting .seg button{padding:0 11px}
+  dialog.settings .row{margin-top:4px}
+  dialog.choose .choices{grid-template-columns:1fr 1fr}
+  .tabs button{min-height:44px}
+}

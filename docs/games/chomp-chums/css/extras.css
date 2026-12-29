@@ -1,0 +1,105 @@
+/* The close button, villains, origins, backstories and badges. */
+:root{--left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px)}
+
+/* X: stays in the top corner while a card scrolls */
+.xbar{position:sticky;top:0;height:0;z-index:5;display:flex;justify-content:flex-end;pointer-events:none}
+dialog .xbar button.x{pointer-events:auto;width:44px;height:44px;min-height:44px;flex:none;padding:0;margin:-10px -10px 0 0;border-radius:50%;background:#24081f;color:#fff8ea;box-shadow:0 2px 7px #0005}
+dialog .xbar button.x:active{transform:none;background:#54203f}
+.xbar .ico{width:19px;height:19px}
+.xbar+h2,.xbar+.eyebrow{padding-right:40px}
+.xbar+.head{padding-right:52px}
+.xbar+.plate+.eyebrow{padding-right:8px}
+.xbar+h2,.xbar+.eyebrow{padding-left:40px}
+
+/* in a level */
+.goals{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:100%}
+#spare{display:flex;align-items:center;gap:6px;background:#24081fdd;color:#f3dca0;border-radius:18px;padding:4px 12px;max-width:100%;font-size:14px}
+#spare .ico{width:16px;height:16px}
+#spare.met{background:#ffe27a;color:var(--ink)}
+.foe{display:flex;align-items:center;gap:10px;text-align:left;background:#2d1a1c;color:#f3e6d2;border-radius:12px;padding:8px;margin-bottom:10px}
+.foe img{width:78px;height:78px;flex:none;border-radius:8px;object-fit:cover}
+.foe b{display:block;font:400 22px/1.05 "Grenze Gotisch",serif;color:#e8a24a}
+.foe p{font-size:13px;line-height:1.3}
+.node.villainous{border:4px solid #7d0620}
+.node.villainous.freed{border-color:#ffe27a}
+.node.freed .who{background:#24081f}
+.node .who{position:absolute;right:-9px;top:-9px;width:27px;height:27px;border-radius:50%;background:#b0172f;color:#ffe27a;display:flex;align-items:center;justify-content:center}
+.node .who .ico{width:18px;height:18px}
+
+/* the keepsake shelf */
+.faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+dialog .face{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-height:0;padding:0 0 7px;overflow:hidden;border-radius:12px;background:#f6e2c2;font-size:12px;line-height:1.1;color:var(--ink)}
+dialog button.face.villain{background:#2d1a1c;color:#f3e6d2}
+.face img,.face .dark{width:100%;height:auto;flex:none;aspect-ratio:1;object-fit:cover;display:block}
+.face .dark{display:flex;align-items:center;justify-content:center;background:#d8cbbd;color:#a5958a}
+.face b{margin-top:4px;padding:0 4px}
+.face small{opacity:.75}
+.face.none{color:#8a7a70;background:#eee4d8}
+.unread{position:absolute;left:5px;top:5px;font:800 10px/1 Nunito,sans-serif;font-style:normal;background:var(--red);color:#fff;border-radius:8px;padding:3px 6px}
+.reading{text-align:left}
+.reading h2{text-align:left}
+.reading .eyebrow{margin-top:8px}
+.reading h3{font:400 25px/1 "Grenze Gotisch",serif;color:#a01838;margin:16px 0 5px}
+dialog.tale .story.lore{font-size:19px;line-height:1.38}
+.memory.full{max-height:30vh;filter:sepia(.3)}
+.portrait{display:block;width:min(168px,40vw,34vh);height:auto;aspect-ratio:1;object-fit:cover;margin:0 auto 10px;border-radius:50%;border:3px solid #8a5a3a}
+.portrait.villain{border-color:#7d0620}
+.kept-name{display:flex;align-items:center;gap:10px}
+.kept-name .ico{width:42px;height:42px;color:var(--gold)}
+.line{font:700 19px/1.25 Almendra,serif;color:#8a3a4a;margin-bottom:10px}
+.hidden-line{display:flex;gap:9px;align-items:flex-start;border-top:1px solid #8a5a3a55;padding-top:10px;margin-top:10px;font:700 18px/1.3 Almendra,serif;color:#7d0620}
+.hidden-line .ico{width:18px;height:18px;margin-top:2px;color:#c9285a}
+.hidden-line.shut,.hidden-line.shut .ico{color:#7d6a5c}
+.hidden-line.shut{font:700 13px/1.3 Nunito,sans-serif}
+
+/* after a level */
+dialog button.keep{width:100%;min-height:0;padding:10px 12px;justify-content:flex-start;box-shadow:none;font-weight:700}
+.keep>span{flex:1}
+.keep>span>span{display:block;font-size:14px;line-height:1.25}
+.keep em{display:block;font-style:normal;font-size:12px;color:#a01838;text-decoration:underline;margin-top:2px}
+.keep>.ico.go{width:20px;height:20px;color:#9a5a70}
+.keep.origin img{width:56px;height:56px;flex:none;border-radius:50%;object-fit:cover}
+dialog button.keep.origin{background:#2d1a1c;color:#f3e6d2}
+.keep.origin small,.keep.origin em{color:#e8b060}
+.saved{display:flex;align-items:center;gap:9px;text-align:left;background:#ffe27a;border-radius:12px;padding:8px 11px;font-size:14px;margin-bottom:10px}
+.saved .ico{width:26px;height:26px}
+dialog.results .row{position:sticky;bottom:-20px;z-index:2;padding:8px 0 20px;margin-bottom:-20px;background:linear-gradient(#ecd6ac00,#ecd6ac 14px)}
+dialog.results,dialog.tale{scroll-padding-top:56px;scroll-padding-bottom:92px}
+dialog.results>.chest{margin-bottom:10px}
+dialog.results.back *,dialog.results.back{animation:none!important}
+
+/* badges */
+.medal{position:relative;display:block;flex:none;width:56px;height:56px;background:center/contain no-repeat}
+.medal.bronze{background-image:url(../assets/badges/bronze.webp)}
+.medal.silver{background-image:url(../assets/badges/silver.webp)}
+.medal.gold{background-image:url(../assets/badges/gold.webp)}
+.medal.heart{background-image:url(../assets/badges/heart.webp)}
+.medal.locked{background-image:url(../assets/badges/locked.webp)}
+.medal svg{position:absolute;left:32%;top:43%;width:36%;height:36%;fill:#3b1f14cc;fill-rule:evenodd}
+.medal .lip{fill:#ffffff66;transform:translate(1px,1.4px)}
+.medal.heart svg{fill:#f2cf80}
+.medal.heart .lip{fill:#2a061088}
+.medal.locked svg{fill:#9a8f88}
+.medal.locked .lip{display:none}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:8px}
+.badges li{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 7px 9px;border-radius:12px;background:#eee4d8;color:#6f5d62;font-size:12px;line-height:1.2}
+.badges li.got{background:#ffe7a3;color:var(--ink)}
+.badges .medal{width:94px;height:94px}
+.badges b{font-size:14px;line-height:1.1;text-wrap:balance}
+.badges li>span:not(.medal){flex:1}
+.badges em,.next-badge em{display:block;width:100%;height:6px;border-radius:3px;background:#dccbb4;overflow:hidden;margin-top:4px}
+.badges em i,.next-badge em i{display:block;height:100%;background:#d9972a}
+.badges .prize{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px}
+.badges .ico,.sub .ico{width:13px;height:13px;display:inline;color:var(--gold)}
+.earned-mark{color:#7a5408}
+.next-badge{display:flex;align-items:center;gap:9px;text-align:left;font-size:13px;line-height:1.2;border:1px solid #8a5a3a44;border-radius:12px;padding:6px 10px;margin:8px 0 10px}
+.next-badge>span:not(.medal){flex:1}
+.next-badge small{display:block;font-weight:800}
+dialog .new-deed{justify-content:flex-start;text-align:left;gap:9px}
+.new-deed>span:not(.medal){flex:1}
+.new-deed small,.new-deed b{display:block}
+.new-deed b{font-size:16px}
+#toast{z-index:4;text-align:left}
+#toast .medal{width:46px;height:46px}
+#toast span:not(.medal){min-width:0}
+#toast b{display:block}
