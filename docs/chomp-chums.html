@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chomp Chums · Midnight Arcade</title>
+<meta name="description" content="Play Chomp Chums, a dark storybook puzzle with 36 levels across three islands. Play free in your browser at Midnight Arcade. Suggested for ages 16+.">
+<meta name="theme-color" content="#110d26">
+<meta property="og:image" content="https://shix13.github.io/midnight-arcade/games/chomp-chums/icons/icon-512.png">
+<link rel="icon" href="games/chomp-chums/icons/favicon.ico">
+<link rel="stylesheet" href="arcade.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./" aria-label="Midnight Arcade home">
+    <svg viewBox="0 0 44 38" aria-hidden="true"><path fill="#73ffe4" d="M8 0h4v4H8zm24 0h4v4h-4zM12 4h4v4h-4zm16 0h4v4h-4zM8 8h28v4h4v4h4v16h-6v-9h-3v9h-6v-5H15v5H9v-9H6v9H0V16h4v-4h4z"/><path fill="#110d26" d="M10 15h7v7h-7zm17 0h7v7h-7z"/><path fill="#ff7cb5" d="M5 33h8v4H5zm26 0h8v4h-8z"/></svg>
+    Midnight <span>Arcade</span>
+  </a>
+  <nav><a href="./">← Arcade</a><a href="#controls">How to play</a></nav>
+</header>
+<main>
+  <section class="machine" aria-label="Arcade cabinet">
+    <div class="marquee"><i></i><span>FREE PLAY</span><b aria-hidden="true">★ ★ ★</b><i></i></div>
+    <iframe src="games/chomp-chums/index.html" title="Play Chomp Chums" allow="fullscreen" allowfullscreen></iframe>
+    <div class="panel">
+      <img src="games/chomp-chums/icons/mascot-transparent-512.png" alt="" width="58" height="58">
+      <div><h1>Chomp Chums</h1><p>3D puzzle · 36 levels · 16+</p></div>
+      <a class="expand" href="games/chomp-chums/index.html" id="expand">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" stroke="currentColor" stroke-width="2.6" fill="none"/></svg>
+        Fullscreen
+      </a>
+    </div>
+  </section>
+  <section id="controls">
+    <div>
+      <h2>How to play</h2>
+      <p>Drag the chums into the Maw to fill every square. If one won’t fit, choose <strong>Chop</strong> and aim along the dashed line. Bones block the blade.</p>
+      <p>On touchscreens, tap once to aim and again to slice. Your progress saves in this browser.</p>
+    </div>
+    <dl>
+      <div><dt>Pick or move</dt><dd><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd></dd></div>
+      <div><dt>Lift or drop</dt><dd><kbd>Enter</kbd></dd></div>
+      <div><dt>Chop</dt><dd><kbd>C</kbd></dd></div>
+      <div><dt>Undo / Hint</dt><dd><kbd>Z</kbd> / <kbd>H</kbd></dd></div>
+    </dl>
+  </section>
+  <aside><strong>Suggested for ages 16+</strong> · The story includes graphic cartoon violence, death and grief. Choose “Tell it gently” for petals and softer visuals. The story stays the same.</aside>
+</main>
+<footer><a href="games/chomp-chums/README.txt">Game guide &amp; credits</a><a href="games/chomp-chums/index.html">Open game directly ↗</a></footer>
+<script>
+const cabinet = document.querySelector('iframe');
+const expand = document.querySelector('#expand');
+if (document.fullscreenEnabled && cabinet.requestFullscreen) {
+  expand.addEventListener('click', async event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    try {
+      await cabinet.requestFullscreen();
+      cabinet.focus();
+    } catch {
+      location.href = expand.href;
+    }
+  });
+}
+</script>
+</body>
+</html>

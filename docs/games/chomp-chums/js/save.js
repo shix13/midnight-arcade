@@ -1,4 +1,4 @@
-/* Progress, rewards and settings. Stays in this browser; nothing is sent anywhere. */
+/* Progress, rewards and settings. Full saves stay in browser storage. A site cookie backs up level results. */
 (function () {
 'use strict';
 const CC = (window.CC = window.CC || {});
@@ -30,21 +30,52 @@ function sane(raw) {
   return d;
 }
 
-let data, blocked = false;
-try {
-  const raw = localStorage.getItem(KEY);
-  if (raw) data = sane(JSON.parse(raw));
-  else {
-    data = fresh();
-    // Players of the first version start with a gift: two tears for every meal they had fed it.
+// Only level flags go into the cookie. A move history can exceed the cookie size limit.
+const cookiePath = new URL('../../../', document.currentScript.src).pathname;
+function restore() {
+  const d = fresh();
+  try {
+    const flags = document.cookie.match(/(?:^|; *)ccLevels=([0-9a-f]{36})(?:;|$)/);
+    if (flags) [...flags[1]].forEach((digit, n) => {
+      const bits = parseInt(digit, 16);
+      if (bits & 1) d.levels[n] = { won: true, clean: !!(bits & 2), wish: !!(bits & 4), spare: !!(bits & 8) };
+    });
+  } catch { /* Cookies are optional. */ }
+  return d;
+}
+function backup() {
+  if (location.protocol === 'file:') return;
+  const flags = Array.from({length: 36}, (_, n) => {
+    const l = Save.level(n);
+    return (+l.won | l.clean << 1 | l.wish << 2 | l.spare << 3).toString(16);
+  }).join('');
+  try {
+    const age = /[1-9a-f]/.test(flags) ? 31536000 : 0;
+    document.cookie = `ccLevels=${flags}; Path=${cookiePath}; Max-Age=${age}; SameSite=Lax` +
+      (location.protocol === 'https:' ? '; Secure' : '');
+  } catch { /* Local storage still works without cookies. */ }
+}
+let blocked = false;
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) return sane(JSON.parse(raw));
+    const d = restore();
     const old = JSON.parse(localStorage.getItem('chomp-won') || '[]');
-    if (Array.isArray(old) && old.length) data.tears = Math.min(30, old.length) * 2;
+    if (Array.isArray(old)) d.tears = Math.min(30, old.length) * 2;
+    return d;
+  } catch (e) {
+    blocked = e.name !== 'SyntaxError';
+    return restore();
   }
-} catch (e) { data = fresh(); }
-
+}
 const Save = {
-  data,
-  write() { try { localStorage.setItem(KEY, JSON.stringify(Save.data)); } catch (e) { blocked = true; } },
+  data: load(),
+  write() {
+    try { localStorage.setItem(KEY, JSON.stringify(Save.data)); blocked = false; }
+    catch { blocked = true; }
+    backup();
+  },
   get blocked() { return blocked; },
   reset() { const set = Save.data.set; Save.data = fresh(); Save.data.set = set; Save.write(); },
   level: n => Save.data.levels[n] || { won: false, clean: false, wish: false, spare: false },
@@ -57,13 +88,11 @@ const Save = {
 };
 // Another open tab may have played on since this one loaded: never write over it with old progress.
 function adopt() {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) Save.data = sane(JSON.parse(raw));
-  } catch (e) { /* storage unavailable: keep what is in memory */ }
+  if (!blocked) Save.data = load();
 }
-addEventListener('storage', e => { if (e.key === KEY) adopt(); });
+addEventListener('storage', e => { if (e.key === KEY || e.key === null) adopt(); });
 addEventListener('focus', adopt);
+addEventListener('pageshow', adopt);
 const still = matchMedia('(prefers-reduced-motion:reduce)');
 CC.Save = Save;
 CC.calm = () => Save.data.set.motion === 'low' || (Save.data.set.motion === 'auto' && still.matches);
