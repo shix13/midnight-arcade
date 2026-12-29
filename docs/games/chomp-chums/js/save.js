@@ -2,6 +2,9 @@
 (function () {
 'use strict';
 const CC = (window.CC = window.CC || {});
+// The arcade loads the account save before starting the game. Standalone stays local.
+let profile;
+try { if (parent !== window) profile = parent.arcadeProfile; } catch { /* cross-origin embed */ }
 const KEY = 'chomp-chums-2';
 const fresh = () => ({
   v: 2, levels: {}, table: {}, tears: 0, owned: ['c_steel', 'h_bow', 's_white'], wear: { c: 'c_steel', h: 'h_bow', s: 's_white' },
@@ -70,8 +73,10 @@ function load() {
   }
 }
 const Save = {
-  data: load(),
+  data: profile ? sane(profile.data) : load(),
+  sane,
   write() {
+    if (profile) { profile.save(JSON.stringify(Save.data)); return; }
     try { localStorage.setItem(KEY, JSON.stringify(Save.data)); blocked = false; }
     catch { blocked = true; }
     backup();
@@ -88,7 +93,7 @@ const Save = {
 };
 // Another open tab may have played on since this one loaded: never write over it with old progress.
 function adopt() {
-  if (!blocked) Save.data = load();
+  if (!blocked && !profile) Save.data = load();
 }
 addEventListener('storage', e => { if (e.key === KEY || e.key === null) adopt(); });
 addEventListener('focus', adopt);

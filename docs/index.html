@@ -16,7 +16,7 @@
     <svg viewBox="0 0 44 38" aria-hidden="true"><path fill="#73ffe4" d="M8 0h4v4H8zm24 0h4v4h-4zM12 4h4v4h-4zm16 0h4v4h-4zM8 8h28v4h4v4h4v16h-6v-9h-3v9h-6v-5H15v5H9v-9H6v9H0V16h4v-4h4z"/><path fill="#110d26" d="M10 15h7v7h-7zm17 0h7v7h-7z"/><path fill="#ff7cb5" d="M5 33h8v4H5zm26 0h8v4h-8z"/></svg>
     Midnight <span>Arcade</span>
   </a>
-  <nav><span class="guest">Guest</span></nav>
+  <nav><span class="guest">Guest</span><button id="account" hidden>Sign in with Google</button></nav>
 </header>
 <main>
   <h1>Select a game</h1>
@@ -31,13 +31,14 @@
       <div class="start"><span id="action">Play game</span> ▶</div>
     </div>
   </a>
-  <p id="status">Guest progress saves in this browser.</p>
+  <p id="status" role="status">Guest progress saves in this browser.</p>
 </main>
 <footer><span>Midnight Arcade</span><a href="https://github.com/shix13/midnight-arcade">GitHub ↗</a></footer>
 <script src="games/chomp-chums/js/save.js"></script>
 <script>
 function updateCard() {
   const save = CC.Save;
+  if (window.arcadeProfile) save.data = save.sane(arcadeProfile.data);
   const won = save.count('won');
   document.querySelector('#count').textContent = won + ' / 36';
   document.querySelector('progress').value = won;
@@ -49,5 +50,7 @@ addEventListener('pageshow', updateCard);
 addEventListener('storage', updateCard);
 addEventListener('focus', updateCard);
 </script>
+<script src="firebase-config.js"></script>
+<script src="account.js"></script>
 </body>
 </html>
